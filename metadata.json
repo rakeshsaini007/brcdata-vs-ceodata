@@ -1,0 +1,6 @@
+{
+  "name": "SheetSync Audit",
+  "description": "Compare uploaded_data and BRC_data Google Sheets, inspect cell-level discrepancies, filter mismatch types, and export audit reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
