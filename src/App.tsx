@@ -4,13 +4,17 @@ import {
   CheckCircle2,
   ChevronRight,
   Code2,
+  Columns3,
   CopyCheck,
   Download,
   FileSpreadsheet,
   FileWarning,
+  ListFilter,
   Printer,
   RefreshCw,
+  Rows3,
   Search,
+  SlidersHorizontal,
   UserMinus,
   UserPlus,
 } from 'lucide-react';
@@ -119,6 +123,7 @@ export default function App() {
   const [selectedRow, setSelectedRow] = useState<RowComparison | null>(null);
   const [guideOpen, setGuideOpen] = useState<boolean>(false);
   const [exportMenuOpen, setExportMenuOpen] = useState<boolean>(false);
+  const [mobileOptionsOpen, setMobileOptionsOpen] = useState<boolean>(false);
 
   const applyPayload = useCallback(
     (payload: unknown, mode: DataSourceMode) => {
@@ -348,15 +353,15 @@ export default function App() {
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Top Bar Contract: Brand wordmark — Concise nav links — 1 Primary action */}
-      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-8 px-6 py-3.5">
+      <header className="z-30 border-b border-slate-200 bg-white md:sticky md:top-0">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-2.5 md:gap-8 md:px-6 md:py-3.5">
           <a
             href="#top"
             onClick={(e) => {
               e.preventDefault();
               setActiveTab('rows');
             }}
-            className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0"
+            className="text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 md:text-lg"
           >
             SheetSync Audit
           </a>
@@ -412,7 +417,7 @@ export default function App() {
               type="button"
               onClick={() => (urlConfigured ? void fetchLiveSheets() : setGuideOpen(true))}
               disabled={isLoading}
-              className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-800 disabled:opacity-60 whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-blue-700 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-800 disabled:opacity-60 whitespace-nowrap shrink-0 md:min-h-0 md:px-4 md:text-sm"
             >
               <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
               {urlConfigured ? (isLoading ? 'Syncing...' : 'Sync Sheets') : 'Connect Sheet'}
@@ -421,11 +426,11 @@ export default function App() {
         </div>
       </header>
 
-      <main id="top" className="mx-auto max-w-[1440px] space-y-6 px-6 py-6">
+      <main id="top" className="mx-auto max-w-[1440px] space-y-4 px-4 pt-4 pb-20 md:space-y-6 md:px-6 md:py-6">
         {/* Workspace Header + Inline Unboxed Metadata */}
-        <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 lg:flex-row lg:items-end">
+        <div className="flex flex-col justify-between gap-3 border-b border-slate-200 pb-4 md:gap-4 md:pb-5 lg:flex-row lg:items-end">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 text-balance">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 text-balance md:text-2xl">
               {SHEET_NAMES.uploaded} vs {SHEET_NAMES.brc} Comparison
             </h1>
             <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-slate-500 tabular-nums">
@@ -461,45 +466,12 @@ export default function App() {
           </div>
 
           <div className="no-print flex flex-wrap items-center gap-2.5">
-            {/* Mobile view selector */}
-            <div className="flex md:hidden items-center gap-1 rounded-lg bg-slate-100 p-1">
-              <button
-                type="button"
-                onClick={() => setActiveTab('rows')}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap ${
-                  activeTab === 'rows' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
-                }`}
-              >
-                Rows
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('cells')}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap ${
-                  activeTab === 'cells' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'
-                }`}
-              >
-                Cells
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveTab('columns')}
-                className={`rounded-md px-2.5 py-1.5 text-xs font-medium whitespace-nowrap ${
-                  activeTab === 'columns'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600'
-                }`}
-              >
-                Columns
-              </button>
-            </div>
-
             {comparisonResult && (
-              <div className="relative">
+              <div className="relative w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setExportMenuOpen((prev) => !prev)}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-800 transition-colors hover:bg-slate-50 whitespace-nowrap shrink-0 sm:min-h-0 sm:w-auto"
                 >
                   <Download className="h-4 w-4 text-slate-600" />
                   Export Report
@@ -511,7 +483,7 @@ export default function App() {
                       className="fixed inset-0 z-20"
                       onClick={() => setExportMenuOpen(false)}
                     />
-                    <div className="absolute right-0 z-30 mt-2 w-64 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg">
+                    <div className="absolute left-0 right-0 z-30 mt-2 rounded-xl border border-slate-200 bg-white py-1.5 shadow-lg sm:left-auto sm:right-0 sm:w-64">
                       <button
                         type="button"
                         onClick={() => {
@@ -522,7 +494,7 @@ export default function App() {
                           );
                           setExportMenuOpen(false);
                         }}
-                        className="flex w-full items-center justify-between px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50"
+                        className="flex min-h-[44px] w-full items-center justify-between px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50 sm:min-h-0"
                       >
                         <span>Row Comparison (CSV)</span>
                         <span className="font-mono text-xs text-slate-400 tabular-nums">
@@ -535,7 +507,7 @@ export default function App() {
                           exportCellDiscrepanciesCsv(comparisonResult, filteredRows);
                           setExportMenuOpen(false);
                         }}
-                        className="flex w-full items-center justify-between px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50"
+                        className="flex min-h-[44px] w-full items-center justify-between px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50 sm:min-h-0"
                       >
                         <span>Cell Discrepancy Log (CSV)</span>
                         <span className="font-mono text-xs text-slate-400 tabular-nums">
@@ -548,7 +520,7 @@ export default function App() {
                           exportAuditJsonReport(comparisonResult, filteredRows);
                           setExportMenuOpen(false);
                         }}
-                        className="flex w-full items-center justify-between px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50"
+                        className="flex min-h-[44px] w-full items-center justify-between px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50 sm:min-h-0"
                       >
                         <span>Full Audit Bundle (JSON)</span>
                         <span className="font-mono text-xs text-slate-400">.json</span>
@@ -560,7 +532,7 @@ export default function App() {
                           setExportMenuOpen(false);
                           window.print();
                         }}
-                        className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50"
+                        className="flex min-h-[44px] w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-slate-700 hover:bg-slate-50 sm:min-h-0"
                       >
                         <Printer className="h-4 w-4 text-slate-500" />
                         <span>Print Audit Summary</span>
@@ -715,22 +687,22 @@ export default function App() {
             aria-label="Comparison metrics"
             className="grid grid-cols-2 divide-y divide-slate-200 overflow-hidden rounded-xl border border-slate-200 bg-white sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-y-0"
           >
-            <div className="p-4">
-              <p className="text-xs font-medium text-slate-500">Total Records Compared</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+            <div className="border-r border-slate-200 p-3.5 md:border-r-0 md:p-4">
+              <p className="text-xs font-medium text-slate-500">Total Records</p>
+              <p className="mt-1 font-mono text-xl font-semibold text-slate-900 tabular-nums md:text-2xl">
                 {comparisonResult.summary.totalRecords}
               </p>
-              <p className="mt-1 text-xs text-slate-500 tabular-nums">
-                Keyed by {comparisonResult.keyColumnLabel}
+              <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+                Key: {comparisonResult.keyColumnLabel}
               </p>
             </div>
 
-            <div className="p-4">
+            <div className="p-3.5 md:p-4">
               <p className="text-xs font-medium text-slate-500">Exact Matches</p>
-              <p className="mt-1 font-mono text-2xl font-semibold text-emerald-700 tabular-nums">
+              <p className="mt-1 font-mono text-xl font-semibold text-emerald-700 tabular-nums md:text-2xl">
                 {comparisonResult.summary.matchedCount}
               </p>
-              <p className="mt-1 text-xs text-slate-500 tabular-nums">
+              <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
                 {comparisonResult.summary.totalRecords > 0
                   ? `${Math.round(
                       (comparisonResult.summary.matchedCount /
@@ -741,10 +713,10 @@ export default function App() {
               </p>
             </div>
 
-            <div className="p-4">
-              <p className="text-xs font-medium text-slate-500">Rows with Discrepancies</p>
+            <div className="border-r border-slate-200 p-3.5 sm:border-r-0 md:p-4">
+              <p className="text-xs font-medium text-slate-500">Discrepancy Rows</p>
               <p
-                className={`mt-1 font-mono text-2xl font-semibold tabular-nums ${
+                className={`mt-1 font-mono text-xl font-semibold tabular-nums md:text-2xl ${
                   comparisonResult.summary.discrepancyRowCount > 0
                     ? 'text-rose-700'
                     : 'text-slate-900'
@@ -752,16 +724,16 @@ export default function App() {
               >
                 {comparisonResult.summary.discrepancyRowCount}
               </p>
-              <p className="mt-1 text-xs text-slate-500 tabular-nums">
+              <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
                 {comparisonResult.summary.valueMismatchRows} value ·{' '}
                 {comparisonResult.summary.caseWhitespaceRows} case/space
               </p>
             </div>
 
-            <div className="p-4">
+            <div className="p-3.5 md:p-4">
               <p className="text-xs font-medium text-slate-500">Missing Rows</p>
               <p
-                className={`mt-1 font-mono text-2xl font-semibold tabular-nums ${
+                className={`mt-1 font-mono text-xl font-semibold tabular-nums md:text-2xl ${
                   comparisonResult.summary.missingInBrcRows +
                     comparisonResult.summary.missingInUploadedRows >
                   0
@@ -772,16 +744,16 @@ export default function App() {
                 {comparisonResult.summary.missingInBrcRows +
                   comparisonResult.summary.missingInUploadedRows}
               </p>
-              <p className="mt-1 text-xs text-slate-500 tabular-nums">
+              <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
                 {comparisonResult.summary.missingInBrcRows} in BRC ·{' '}
                 {comparisonResult.summary.missingInUploadedRows} in uploaded
               </p>
             </div>
 
-            <div className="col-span-2 p-4 sm:col-span-1">
+            <div className="col-span-2 p-3.5 sm:col-span-1 md:p-4">
               <p className="text-xs font-medium text-slate-500">Differing Cells</p>
               <p
-                className={`mt-1 font-mono text-2xl font-semibold tabular-nums ${
+                className={`mt-1 font-mono text-xl font-semibold tabular-nums md:text-2xl ${
                   comparisonResult.summary.totalCellMismatches > 0
                     ? 'text-rose-700'
                     : 'text-slate-900'
@@ -789,7 +761,7 @@ export default function App() {
               >
                 {comparisonResult.summary.totalCellMismatches}
               </p>
-              <p className="mt-1 text-xs text-slate-500 tabular-nums">
+              <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
                 Across {comparisonResult.summary.columnCount} columns
               </p>
             </div>
@@ -798,13 +770,40 @@ export default function App() {
 
         {/* Filter & Comparison Options Toolbar */}
         {comparisonResult && (
-          <section className="no-print space-y-3 rounded-xl border border-slate-200 bg-white p-4">
+          <section className="no-print space-y-3 rounded-xl border border-slate-200 bg-white p-3.5 md:p-4">
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
-              {/* Mismatch Type Filter Segmented Controls */}
+              {/* Search + Mobile Options Toggle (shown first on mobile for thumb ergonomics) */}
+              <div className="flex items-center gap-2 xl:order-2 xl:w-72 shrink-0">
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search EB NO, name, mobile..."
+                    className="min-h-[44px] w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none md:min-h-0"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMobileOptionsOpen((prev) => !prev)}
+                  aria-expanded={mobileOptionsOpen}
+                  className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 text-xs font-medium transition-colors md:hidden shrink-0 ${
+                    mobileOptionsOpen || columnFilter !== 'all' || ignoreCaseAndWhitespace
+                      ? 'border-blue-700 bg-blue-50 text-blue-800'
+                      : 'border-slate-300 bg-white text-slate-700'
+                  }`}
+                >
+                  <SlidersHorizontal className="h-4 w-4" />
+                  Options
+                </button>
+              </div>
+
+              {/* Mismatch Type Filter Segmented Controls (horizontal swipeable row on mobile) */}
               <div
                 role="group"
                 aria-label="Filter by mismatch type"
-                className="flex flex-wrap items-center gap-1 rounded-lg bg-slate-100 p-1"
+                className="flex flex-nowrap items-center gap-1 overflow-x-auto rounded-lg bg-slate-100 p-1 md:flex-wrap xl:order-1"
               >
                 {filterOptions.map((opt) => {
                   const active = filterType === opt.id;
@@ -813,7 +812,7 @@ export default function App() {
                       key={opt.id}
                       type="button"
                       onClick={() => setFilterType(opt.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                      className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 md:min-h-0 ${
                         active
                           ? 'bg-white text-slate-900 shadow-sm'
                           : 'text-slate-600 hover:text-slate-900'
@@ -831,28 +830,20 @@ export default function App() {
                   );
                 })}
               </div>
-
-              {/* Search */}
-              <div className="relative w-full xl:w-72 shrink-0">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search EB NO, name, mobile..."
-                  className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:outline-none"
-                />
-              </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-3">
-              <div className="flex flex-wrap items-center gap-4">
-                <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
-                  <span>Match Key:</span>
+            <div
+              className={`${
+                mobileOptionsOpen ? 'flex' : 'hidden md:flex'
+              } flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3 md:gap-4`}
+            >
+              <div className="flex w-full flex-col gap-3 md:w-auto md:flex-row md:flex-wrap md:items-center md:gap-4">
+                <label className="flex items-center justify-between gap-2 text-xs font-medium text-slate-600 md:justify-start">
+                  <span className="shrink-0">Match Key:</span>
                   <select
                     value={keyColumnId}
                     onChange={(e) => setKeyColumnId(e.target.value)}
-                    className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none"
+                    className="min-h-[44px] flex-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none md:min-h-0 md:flex-none"
                   >
                     {comparisonResult.columns.map((col) => (
                       <option key={col.id} value={col.id}>
@@ -863,12 +854,12 @@ export default function App() {
                   </select>
                 </label>
 
-                <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
-                  <span>Column Focus:</span>
+                <label className="flex items-center justify-between gap-2 text-xs font-medium text-slate-600 md:justify-start">
+                  <span className="shrink-0">Column Focus:</span>
                   <select
                     value={columnFilter}
                     onChange={(e) => setColumnFilter(e.target.value)}
-                    className="rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none"
+                    className="min-h-[44px] flex-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-600 focus:outline-none md:min-h-0 md:flex-none"
                   >
                     <option value="all">All Columns ({comparisonResult.columns.length})</option>
                     {comparisonResult.columns.map((col) => (
@@ -879,7 +870,7 @@ export default function App() {
                   </select>
                 </label>
 
-                <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-700">
+                <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2.5 text-xs font-medium text-slate-700 md:min-h-0">
                   <input
                     type="checkbox"
                     checked={ignoreCaseAndWhitespace}
@@ -898,7 +889,7 @@ export default function App() {
                     setColumnFilter('all');
                     setSearchQuery('');
                   }}
-                  className="text-xs font-medium text-blue-700 hover:text-blue-900 whitespace-nowrap"
+                  className="min-h-[40px] text-xs font-medium text-blue-700 hover:text-blue-900 whitespace-nowrap md:min-h-0"
                 >
                   Reset filters
                 </button>
@@ -962,104 +953,181 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
-                      <th className="sticky left-0 z-10 border-r border-slate-200 bg-slate-50 px-4 py-3 font-semibold whitespace-nowrap">
-                        {comparisonResult.keyColumnLabel}
-                      </th>
-                      <th className="px-4 py-3 font-semibold whitespace-nowrap">Status</th>
-                      <th className="px-4 py-3 font-semibold whitespace-nowrap">Rows (U / B)</th>
-                      {comparisonResult.columns.map((col) => (
-                        <th
-                          key={col.id}
-                          className={`px-3.5 py-3 font-semibold whitespace-nowrap ${
-                            columnFilter === col.id ? 'bg-blue-50 text-blue-900' : ''
-                          }`}
-                        >
-                          {col.displayName}
-                        </th>
-                      ))}
-                      <th className="px-3 py-3 font-semibold text-right whitespace-nowrap">
-                        Inspect
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    {filteredRows.map((row) => (
-                      <tr
-                        key={row.id}
-                        onClick={() => setSelectedRow(row)}
-                        className="group cursor-pointer transition-colors hover:bg-slate-50/90"
-                      >
-                        <td className="sticky left-0 z-10 border-r border-slate-200 bg-white px-4 py-2.5 font-mono font-medium text-slate-900 group-hover:bg-slate-50 whitespace-nowrap tabular-nums">
-                          {row.keyValue}
-                        </td>
-                        <td className="px-4 py-2.5 whitespace-nowrap">
-                          <StatusBadge status={row.status} />
-                        </td>
-                        <td className="px-4 py-2.5 font-mono text-slate-500 whitespace-nowrap tabular-nums">
-                          {row.uploadedRowNumber ?? '—'} / {row.brcRowNumber ?? '—'}
-                        </td>
-                        {row.cells.map((cell) => {
-                          const isValDiff = cell.status === 'value_mismatch';
-                          const isCaseDiff = cell.status === 'case_whitespace';
-                          const isMissingSide = cell.status === 'missing_side';
+              <>
+                {/* Mobile tappable row cards */}
+                <div className="divide-y divide-slate-200 md:hidden">
+                  {filteredRows.map((row) => {
+                    const previewCells = row.cells.filter(
+                      (c) =>
+                        c.columnId !== keyColumnId &&
+                        (c.uploadedValue.trim() !== '' || c.brcValue.trim() !== '')
+                    );
+                    const diffCells = row.cells.filter(
+                      (c) => c.status === 'value_mismatch' || c.status === 'case_whitespace'
+                    );
+                    const secondaryText = previewCells
+                      .slice(0, 2)
+                      .map((c) => c.uploadedValue || c.brcValue)
+                      .join(' · ');
 
-                          return (
-                            <td
-                              key={cell.columnId}
-                              className={`max-w-[220px] px-3.5 py-2.5 align-top ${
-                                isValDiff
-                                  ? 'bg-rose-50/80'
-                                  : isCaseDiff
-                                    ? 'bg-amber-50/80'
-                                    : isMissingSide
-                                      ? 'bg-slate-50/60'
-                                      : ''
-                              }`}
-                            >
-                              {isValDiff || isCaseDiff ? (
-                                <div className="space-y-1 font-mono text-[11px]">
-                                  <div className="flex items-baseline gap-1.5">
-                                    <span className="shrink-0 font-sans text-[10px] font-semibold text-rose-700">
-                                      UP:
+                    return (
+                      <button
+                        key={row.id}
+                        type="button"
+                        onClick={() => setSelectedRow(row)}
+                        className="flex w-full items-start justify-between gap-3 px-4 py-3.5 text-left transition-colors active:bg-slate-50"
+                      >
+                        <div className="min-w-0 flex-1 space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                              {row.keyValue}
+                            </span>
+                            <StatusBadge status={row.status} />
+                          </div>
+
+                          <p className="truncate text-xs text-slate-500 tabular-nums">
+                            {secondaryText ? `${secondaryText} · ` : ''}
+                            Rows {row.uploadedRowNumber ?? '—'} / {row.brcRowNumber ?? '—'}
+                          </p>
+
+                          {diffCells.length > 0 && (
+                            <div className="space-y-1 pt-0.5">
+                              {diffCells.slice(0, 3).map((cell) => (
+                                <div
+                                  key={cell.columnId}
+                                  className="rounded-md border border-rose-200/80 bg-rose-50/50 px-2.5 py-1.5 text-[11px]"
+                                >
+                                  <span className="block font-semibold text-slate-700">
+                                    {cell.columnName}
+                                  </span>
+                                  <div className="mt-0.5 flex flex-wrap items-baseline gap-x-2 font-mono">
+                                    <span className="text-rose-800">
+                                      UP: {cell.uploadedValue || '(empty)'}
                                     </span>
-                                    <span className="truncate text-rose-900" title={cell.uploadedValue}>
-                                      {cell.uploadedValue || '(empty)'}
-                                    </span>
-                                  </div>
-                                  <div className="flex items-baseline gap-1.5">
-                                    <span className="shrink-0 font-sans text-[10px] font-semibold text-emerald-700">
-                                      BRC:
-                                    </span>
-                                    <span className="truncate text-emerald-900" title={cell.brcValue}>
-                                      {cell.brcValue || '(empty)'}
+                                    <span className="text-emerald-800">
+                                      BRC: {cell.brcValue || '(empty)'}
                                     </span>
                                   </div>
                                 </div>
-                              ) : (
-                                <span
-                                  className="block truncate text-slate-700"
-                                  title={cell.uploadedValue || cell.brcValue}
-                                >
-                                  {row.uploadedRowNumber !== null
-                                    ? cell.uploadedValue || '—'
-                                    : cell.brcValue || '—'}
-                                </span>
+                              ))}
+                              {diffCells.length > 3 && (
+                                <p className="text-[11px] font-medium text-blue-700">
+                                  +{diffCells.length - 3} more field differences
+                                </p>
                               )}
-                            </td>
-                          );
-                        })}
-                        <td className="px-3 py-2.5 text-right text-slate-400 group-hover:text-slate-700">
-                          <ChevronRight className="ml-auto h-4 w-4" />
-                        </td>
+                            </div>
+                          )}
+                        </div>
+                        <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-slate-400" />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Desktop sticky-header comparison grid */}
+                <div className="hidden max-h-[70vh] overflow-auto md:block">
+                  <table className="w-full border-collapse text-left text-xs">
+                    <thead>
+                      <tr className="bg-slate-50 text-slate-600">
+                        <th className="sticky top-0 left-0 z-30 border-r border-slate-200 bg-slate-50 px-4 py-3 font-semibold whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                          {comparisonResult.keyColumnLabel}
+                        </th>
+                        <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 font-semibold whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                          Status
+                        </th>
+                        <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 font-semibold whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                          Rows (U / B)
+                        </th>
+                        {comparisonResult.columns.map((col) => (
+                          <th
+                            key={col.id}
+                            className={`sticky top-0 z-20 px-3.5 py-3 font-semibold whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0] ${
+                              columnFilter === col.id ? 'bg-blue-50 text-blue-900' : 'bg-slate-50'
+                            }`}
+                          >
+                            {col.displayName}
+                          </th>
+                        ))}
+                        <th className="sticky top-0 z-20 bg-slate-50 px-3 py-3 font-semibold text-right whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                          Inspect
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {filteredRows.map((row) => (
+                        <tr
+                          key={row.id}
+                          onClick={() => setSelectedRow(row)}
+                          className="group cursor-pointer transition-colors hover:bg-slate-50/90"
+                        >
+                          <td className="sticky left-0 z-10 border-r border-slate-200 bg-white px-4 py-2.5 font-mono font-medium text-slate-900 group-hover:bg-slate-50 whitespace-nowrap tabular-nums">
+                            {row.keyValue}
+                          </td>
+                          <td className="px-4 py-2.5 whitespace-nowrap">
+                            <StatusBadge status={row.status} />
+                          </td>
+                          <td className="px-4 py-2.5 font-mono text-slate-500 whitespace-nowrap tabular-nums">
+                            {row.uploadedRowNumber ?? '—'} / {row.brcRowNumber ?? '—'}
+                          </td>
+                          {row.cells.map((cell) => {
+                            const isValDiff = cell.status === 'value_mismatch';
+                            const isCaseDiff = cell.status === 'case_whitespace';
+                            const isMissingSide = cell.status === 'missing_side';
+
+                            return (
+                              <td
+                                key={cell.columnId}
+                                className={`max-w-[220px] px-3.5 py-2.5 align-top ${
+                                  isValDiff
+                                    ? 'bg-rose-50/80'
+                                    : isCaseDiff
+                                      ? 'bg-amber-50/80'
+                                      : isMissingSide
+                                        ? 'bg-slate-50/60'
+                                        : ''
+                                }`}
+                              >
+                                {isValDiff || isCaseDiff ? (
+                                  <div className="space-y-1 font-mono text-[11px]">
+                                    <div className="flex items-baseline gap-1.5">
+                                      <span className="shrink-0 font-sans text-[10px] font-semibold text-rose-700">
+                                        UP:
+                                      </span>
+                                      <span className="truncate text-rose-900" title={cell.uploadedValue}>
+                                        {cell.uploadedValue || '(empty)'}
+                                      </span>
+                                    </div>
+                                    <div className="flex items-baseline gap-1.5">
+                                      <span className="shrink-0 font-sans text-[10px] font-semibold text-emerald-700">
+                                        BRC:
+                                      </span>
+                                      <span className="truncate text-emerald-900" title={cell.brcValue}>
+                                        {cell.brcValue || '(empty)'}
+                                      </span>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <span
+                                    className="block truncate text-slate-700"
+                                    title={cell.uploadedValue || cell.brcValue}
+                                  >
+                                    {row.uploadedRowNumber !== null
+                                      ? cell.uploadedValue || '—'
+                                      : cell.brcValue || '—'}
+                                  </span>
+                                )}
+                              </td>
+                            );
+                          })}
+                          <td className="px-3 py-2.5 text-right text-slate-400 group-hover:text-slate-700">
+                            <ChevronRight className="ml-auto h-4 w-4" />
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </section>
         )}
@@ -1094,50 +1162,101 @@ export default function App() {
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full border-collapse text-left text-sm">
-                  <thead>
-                    <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
-                      <th className="px-4 py-3 whitespace-nowrap">
-                        {comparisonResult.keyColumnLabel}
-                      </th>
-                      <th className="px-4 py-3 whitespace-nowrap">Rows (U / B)</th>
-                      <th className="px-4 py-3 whitespace-nowrap">Column</th>
-                      <th className="px-4 py-3 whitespace-nowrap">Mismatch Type</th>
-                      <th className="px-4 py-3 whitespace-nowrap">{SHEET_NAMES.uploaded}</th>
-                      <th className="px-4 py-3 whitespace-nowrap">{SHEET_NAMES.brc}</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200">
-                    {cellDiscrepancies.map((item) => (
-                      <tr
-                        key={item.id}
-                        onClick={() => setSelectedRow(item.row)}
-                        className="cursor-pointer transition-colors hover:bg-slate-50"
-                      >
-                        <td className="px-4 py-3 font-mono text-xs font-semibold text-slate-900 whitespace-nowrap tabular-nums">
-                          {item.row.keyValue}
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs text-slate-500 whitespace-nowrap tabular-nums">
-                          {item.row.uploadedRowNumber ?? '—'} / {item.row.brcRowNumber ?? '—'}
-                        </td>
-                        <td className="px-4 py-3 text-xs font-medium text-slate-800 whitespace-nowrap">
-                          {item.columnName}
-                        </td>
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <StatusBadge status={item.kind} />
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs text-rose-900 bg-rose-50/40">
+              <>
+                {/* Mobile stacked discrepancy cards */}
+                <div className="divide-y divide-slate-200 md:hidden">
+                  {cellDiscrepancies.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setSelectedRow(item.row)}
+                      className="flex w-full flex-col gap-2 px-4 py-3.5 text-left transition-colors active:bg-slate-50"
+                    >
+                      <div className="flex w-full items-center justify-between gap-2">
+                        <div className="min-w-0">
+                          <span className="font-mono text-sm font-semibold text-slate-900 tabular-nums">
+                            {item.row.keyValue}
+                          </span>
+                          <span className="ml-2 text-xs font-medium text-slate-600">
+                            · {item.columnName}
+                          </span>
+                        </div>
+                        <StatusBadge status={item.kind} />
+                      </div>
+                      <div className="grid grid-cols-1 gap-1.5 font-mono text-xs">
+                        <div className="rounded-md bg-rose-50/70 px-2.5 py-1.5 text-rose-900">
+                          <span className="mr-1.5 font-sans text-[10px] font-semibold text-rose-700">
+                            {SHEET_NAMES.uploaded}:
+                          </span>
                           {item.uploadedValue || <span className="italic text-slate-400">(empty)</span>}
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs text-emerald-900 bg-emerald-50/40">
+                        </div>
+                        <div className="rounded-md bg-emerald-50/70 px-2.5 py-1.5 text-emerald-900">
+                          <span className="mr-1.5 font-sans text-[10px] font-semibold text-emerald-700">
+                            {SHEET_NAMES.brc}:
+                          </span>
                           {item.brcValue || <span className="italic text-slate-400">(empty)</span>}
-                        </td>
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                {/* Desktop sticky-header discrepancy table */}
+                <div className="hidden max-h-[70vh] overflow-auto md:block">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="bg-slate-50 text-xs font-semibold text-slate-600">
+                        <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                          {comparisonResult.keyColumnLabel}
+                        </th>
+                        <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                          Rows (U / B)
+                        </th>
+                        <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                          Column
+                        </th>
+                        <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                          Mismatch Type
+                        </th>
+                        <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                          {SHEET_NAMES.uploaded}
+                        </th>
+                        <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 whitespace-nowrap shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                          {SHEET_NAMES.brc}
+                        </th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-200">
+                      {cellDiscrepancies.map((item) => (
+                        <tr
+                          key={item.id}
+                          onClick={() => setSelectedRow(item.row)}
+                          className="cursor-pointer transition-colors hover:bg-slate-50"
+                        >
+                          <td className="px-4 py-3 font-mono text-xs font-semibold text-slate-900 whitespace-nowrap tabular-nums">
+                            {item.row.keyValue}
+                          </td>
+                          <td className="px-4 py-3 font-mono text-xs text-slate-500 whitespace-nowrap tabular-nums">
+                            {item.row.uploadedRowNumber ?? '—'} / {item.row.brcRowNumber ?? '—'}
+                          </td>
+                          <td className="px-4 py-3 text-xs font-medium text-slate-800 whitespace-nowrap">
+                            {item.columnName}
+                          </td>
+                          <td className="px-4 py-3 whitespace-nowrap">
+                            <StatusBadge status={item.kind} />
+                          </td>
+                          <td className="px-4 py-3 font-mono text-xs text-rose-900 bg-rose-50/40">
+                            {item.uploadedValue || <span className="italic text-slate-400">(empty)</span>}
+                          </td>
+                          <td className="px-4 py-3 font-mono text-xs text-emerald-900 bg-emerald-50/40">
+                            {item.brcValue || <span className="italic text-slate-400">(empty)</span>}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
             )}
           </section>
         )}
@@ -1151,16 +1270,72 @@ export default function App() {
                 discrepancies
               </p>
             </div>
-            <div className="overflow-x-auto">
+            {/* Mobile column audit cards */}
+            <div className="divide-y divide-slate-200 md:hidden">
+              {comparisonResult.columnSummaries.map((col) => {
+                const pct =
+                  col.totalCompared > 0
+                    ? ((col.matchedCount / col.totalCompared) * 100).toFixed(1)
+                    : '100.0';
+                const hasIssues = col.valueMismatchCount + col.caseWhitespaceCount > 0;
+                return (
+                  <button
+                    key={col.columnId}
+                    type="button"
+                    disabled={!hasIssues}
+                    onClick={() => {
+                      if (hasIssues) {
+                        setColumnFilter(col.columnId);
+                        setFilterType('all_discrepancies');
+                        setActiveTab('rows');
+                      }
+                    }}
+                    className="flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left disabled:opacity-100 active:bg-slate-50"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-slate-900">
+                        {col.columnName}
+                      </p>
+                      <p className="mt-0.5 text-xs text-slate-500 tabular-nums">
+                        {col.matchedCount}/{col.totalCompared} matched ·{' '}
+                        {col.valueMismatchCount} mismatch · {col.caseWhitespaceCount} case/space
+                      </p>
+                    </div>
+                    <span
+                      className={`font-mono text-sm font-semibold tabular-nums shrink-0 ${
+                        hasIssues ? 'text-rose-700' : 'text-emerald-700'
+                      }`}
+                    >
+                      {pct}%
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Desktop sticky-header column summary table */}
+            <div className="hidden max-h-[70vh] overflow-auto md:block">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600">
-                    <th className="px-5 py-3">Column Name</th>
-                    <th className="px-4 py-3 text-right">Paired Rows</th>
-                    <th className="px-4 py-3 text-right">Exact Matches</th>
-                    <th className="px-4 py-3 text-right">Value Mismatches</th>
-                    <th className="px-4 py-3 text-right">Case / Whitespace</th>
-                    <th className="px-5 py-3 text-right">Agreement</th>
+                  <tr className="bg-slate-50 text-xs font-semibold text-slate-600">
+                    <th className="sticky top-0 z-20 bg-slate-50 px-5 py-3 shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                      Column Name
+                    </th>
+                    <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 text-right shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                      Paired Rows
+                    </th>
+                    <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 text-right shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                      Exact Matches
+                    </th>
+                    <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 text-right shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                      Value Mismatches
+                    </th>
+                    <th className="sticky top-0 z-20 bg-slate-50 px-4 py-3 text-right shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                      Case / Whitespace
+                    </th>
+                    <th className="sticky top-0 z-20 bg-slate-50 px-5 py-3 text-right shadow-[inset_0_-1px_0_0_#e2e8f0]">
+                      Agreement
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
@@ -1227,6 +1402,51 @@ export default function App() {
           </section>
         )}
       </main>
+
+      {/* Mobile Bottom Thumb-Zone Tab Bar (56px fixed height, < 8% viewport cap) */}
+      <nav
+        aria-label="Mobile view navigation"
+        className="no-print fixed bottom-0 left-0 right-0 z-40 grid h-14 grid-cols-4 border-t border-slate-200 bg-white/95 backdrop-blur-md md:hidden"
+      >
+        <button
+          type="button"
+          onClick={() => setActiveTab('rows')}
+          className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+            activeTab === 'rows' ? 'text-blue-700' : 'text-slate-500'
+          }`}
+        >
+          <Rows3 className="h-5 w-5" />
+          <span>Rows</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('cells')}
+          className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+            activeTab === 'cells' ? 'text-blue-700' : 'text-slate-500'
+          }`}
+        >
+          <ListFilter className="h-5 w-5" />
+          <span>Cells</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('columns')}
+          className={`flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium ${
+            activeTab === 'columns' ? 'text-blue-700' : 'text-slate-500'
+          }`}
+        >
+          <Columns3 className="h-5 w-5" />
+          <span>Columns</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setGuideOpen(true)}
+          className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-slate-500"
+        >
+          <Code2 className="h-5 w-5" />
+          <span>Setup</span>
+        </button>
+      </nav>
 
       <AppsScriptGuideModal isOpen={guideOpen} onClose={() => setGuideOpen(false)} />
       <RowDetailPanel
